@@ -55,7 +55,7 @@ function clean(value, max = 2000) {
 }
 
 function isEmail(value) {
-  return /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value) && value.length <= 254;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
 }
 
 async function handleContact(req, res) {
