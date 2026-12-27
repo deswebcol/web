@@ -189,7 +189,7 @@ function App() {
                   <div className="service-top"><span className="service-number">{number}</span><span className="service-icon"><Icon size={21} strokeWidth={1.7} /></span></div>
                   <h3>{title}</h3><p>{text}</p>
                   <div className="service-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <a href={`/servicios/${slug}`} className="service-arrow" aria-label={`Conocer el servicio ${title}`}><ArrowUpRight size={19} /></a>
+                  <a href={`/servicios/${slug}`} className="service-arrow" aria-label={`Conocer el servicio ${title}`}><span>Conocer servicio</span><ArrowUpRight size={17} /></a>
                 </article>
               ))}
             </div>
