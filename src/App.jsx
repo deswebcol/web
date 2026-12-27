@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import siteConfig, { WHATSAPP_URL, EMAIL_URL } from './config.js';
+import siteConfig, { WHATSAPP_URL, EMAIL_URL, createWhatsAppLink } from './config.js';
 import ServicePage from './ServicePage.jsx';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
@@ -215,6 +215,7 @@ function App() {
                   <h4>Mantenimiento y activos bajo control.</h4>
                   <p>Centraliza la gestión del mantenimiento, los activos y las operaciones para dar seguimiento al trabajo y mejorar el control operativo.</p>
                   <a href="https://gmao.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
+                  <a href={createWhatsAppLink("Tarjeta del producto GMAO Link", "Recibir información sobre GMAO Link")} target="_blank" rel="noopener noreferrer" className="product-contact-link">Consultar por WhatsApp <MessageCircle size={14} /></a>
                 </div>
               </article>
 
@@ -230,6 +231,7 @@ function App() {
                   <h4>Tus credenciales, organizadas y protegidas.</h4>
                   <p>Administra credenciales digitales desde un espacio centralizado, con acceso organizado para facilitar su gestión.</p>
                   <a href="https://gestor.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
+                  <a href={createWhatsAppLink("Tarjeta del producto Gestor de contraseñas", "Recibir información sobre Gestor de contraseñas")} target="_blank" rel="noopener noreferrer" className="product-contact-link">Consultar por WhatsApp <MessageCircle size={14} /></a>
                 </div>
               </article>
 
@@ -245,6 +247,7 @@ function App() {
                   <h4>Un universo digital, en un solo lugar.</h4>
                   <p>Descubre, gestiona y accede a recursos digitales desde una plataforma centralizada. Integra catálogo por categorías, búsqueda, almacenamiento, planes, suscripciones y control de acceso.</p>
                   <a href="https://cloud.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
+                  <a href={createWhatsAppLink("Tarjeta del producto DesCloud", "Recibir información sobre DesCloud")} target="_blank" rel="noopener noreferrer" className="product-contact-link">Consultar por WhatsApp <MessageCircle size={14} /></a>
                 </div>
               </article>
 
@@ -260,6 +263,7 @@ function App() {
                   <h4>Agentes inteligentes para nuevos flujos de trabajo.</h4>
                   <p>Explora soluciones basadas en agentes de inteligencia artificial para apoyar procesos, conectar herramientas y ampliar las capacidades de tu operación.</p>
                   <a href="https://agente.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
+                  <a href={createWhatsAppLink("Tarjeta del producto Agentes Desweb", "Recibir información sobre Agentes Desweb")} target="_blank" rel="noopener noreferrer" className="product-contact-link">Consultar por WhatsApp <MessageCircle size={14} /></a>
                 </div>
               </article>
             </div>
@@ -279,7 +283,7 @@ function App() {
 
         <section className="faq-section section-pad" id="preguntas">
           <div className="container faq-layout">
-            <div><SectionEyebrow>PREGUNTAS FRECUENTES</SectionEyebrow><h2>Antes de empezar,<br /><span>hablemos claro.</span></h2><p>¿Tienes otra pregunta? Estamos a un mensaje de distancia.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="text-link">Pregúntanos por WhatsApp <ArrowUpRight size={16} /></a></div>
+            <div><SectionEyebrow>PREGUNTAS FRECUENTES</SectionEyebrow><h2>Antes de empezar,<br /><span>hablemos claro.</span></h2><p>¿Tienes otra pregunta? Estamos a un mensaje de distancia.</p><a href={createWhatsAppLink("Preguntas frecuentes de la página principal", "Resolver una consulta sobre Desweb")} target="_blank" rel="noopener noreferrer" className="text-link">Pregúntanos por WhatsApp <ArrowUpRight size={16} /></a></div>
             <div className="faq-list">{faqs.map(([question, answer], i) => <div className={`faq-item ${openFaq === i ? 'faq-open' : ''}`} key={question}><button onClick={() => setOpenFaq(openFaq === i ? -1 : i)} aria-expanded={openFaq === i}><span>{question}</span><ChevronDown size={19} /></button>{openFaq === i && <p>{answer}</p>}</div>)}</div>
           </div>
         </section>
@@ -290,7 +294,7 @@ function App() {
             <SectionEyebrow light>EL SIGUIENTE PASO ES UNA CONVERSACIÓN</SectionEyebrow>
             <h2>¿Qué te gustaría<br /><span>hacer posible?</span></h2>
             <p>Cuéntanos qué quieres mejorar. Juntos podemos encontrar una forma más inteligente de hacerlo.</p>
-            <div className="contact-actions"><a className="button button-lime" href={WHATSAPP} target="_blank" rel="noreferrer">Hablemos por WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={EMAIL}>Escríbenos un correo <ArrowUpRight size={18} /></a></div>
+            <div className="contact-actions"><a className="button button-lime" href={createWhatsAppLink("Bloque de contacto de la página principal", "Conversar sobre un proyecto o servicio")} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={EMAIL}>Escríbenos un correo <ArrowUpRight size={18} /></a></div>
             <div className="contact-foot"><span>DESWEB · SOLUCIONES DIGITALES</span><span>{siteConfig.countryLine}</span></div>
             <div className="contact-channels">
               <a href={EMAIL}><Mail size={16} /> {siteConfig.email}</a>
@@ -303,7 +307,7 @@ function App() {
 
       <footer className="site-footer">
         <div className="container footer-top"><Brand /><p>Ideas claras. Tecnología útil.<br />Soluciones digitales para avanzar.</p><a href="#inicio" className="back-top">Volver arriba <ArrowUpRight size={15} /></a></div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Desweb. Todos los derechos reservados.</span><div><a href={EMAIL}>{siteConfig.email}</a><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>{socialLinks.map(({ key, label }) => <a key={key} href={siteConfig.social[key]} target="_blank" rel="noopener noreferrer">{label}</a>)}</div></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Desweb. Todos los derechos reservados.</span><div><a href={EMAIL}>{siteConfig.email}</a><a href={createWhatsAppLink("Pie de página de Desweb", "Información general")} target="_blank" rel="noopener noreferrer">WhatsApp</a>{socialLinks.map(({ key, label }) => <a key={key} href={siteConfig.social[key]} target="_blank" rel="noopener noreferrer">{label}</a>)}</div></div>
       </footer>
     </>
   );
