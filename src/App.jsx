@@ -3,11 +3,17 @@ import siteConfig, { WHATSAPP_URL, EMAIL_URL } from './config.js';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
   Code2, Layers3, Menu, MessageCircle, MonitorSmartphone, Workflow, X,
-  Sparkles, Boxes, Gauge, ShieldCheck
+  Sparkles, Boxes, Gauge, ShieldCheck, Instagram, Facebook, Linkedin, Youtube, Mail, Phone
 } from 'lucide-react';
 
 const WHATSAPP = WHATSAPP_URL;
 const EMAIL = EMAIL_URL;
+const socialLinks = [
+  { key: 'instagram', label: 'Instagram', icon: Instagram },
+  { key: 'facebook', label: 'Facebook', icon: Facebook },
+  { key: 'linkedin', label: 'LinkedIn', icon: Linkedin },
+  { key: 'youtube', label: 'YouTube', icon: Youtube },
+].filter(({ key }) => siteConfig.social?.[key]);
 
 const services = [
   {
@@ -97,6 +103,7 @@ function App() {
           </button>
           <nav className={`main-nav ${menuOpen ? 'main-nav-open' : ''}`} aria-label="Navegación principal">
             <a href="#soluciones" onClick={closeMenu}>Soluciones</a>
+            <a href="#portafolio" onClick={closeMenu}>Portafolio</a>
             <a href="#productos" onClick={closeMenu}>Productos</a>
             <a href="#nosotros" onClick={closeMenu}>Nosotros</a>
             <a href="#preguntas" onClick={closeMenu}>FAQ</a>
@@ -174,6 +181,25 @@ function App() {
           </div>
         </section>
 
+        <section className="products-section section-pad" id="portafolio">
+          <div className="container">
+            <div className="section-heading products-heading">
+              <div><SectionEyebrow light>PORTAFOLIO</SectionEyebrow><h2>Soluciones que<br /><span>construimos.</span></h2></div>
+              <p>Conoce nuestras líneas de trabajo y productos digitales. Estamos organizando casos de proyecto para mostrar objetivos, procesos y resultados verificables.</p>
+            </div>
+            <div className="products-grid">
+              <article className="product-card">
+                <div className="product-art"><div className="product-art-grid" /><div className="labs-orb"><div className="labs-orb-inner"><span>DW</span></div></div></div>
+                <div className="product-info"><div className="product-type">Servicios profesionales<span>Disponible por proyecto</span></div><h3>Automatización y desarrollo</h3><h4>De procesos manuales a flujos digitales.</h4><p>Diseño e integración de herramientas para optimizar tareas, conectar plataformas y desarrollar soluciones ajustadas a cada operación.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Consultar un proyecto <ArrowRight size={16} /></a></div>
+              </article>
+              <article className="product-card">
+                <div className="product-art"><div className="product-art-grid" /><div className="cmms-window"><div className="window-bar"><span /><span /><span /><b>CMMS / Overview</b></div><div className="window-body"><div className="window-sidebar"><i /><i /><i /><i /></div><div className="window-content"><div className="window-title">Gestión de mantenimiento <span>•••</span></div><div className="metric-row"><div><small>Activos</small><b>--</b></div><div><small>Órdenes</small><b>--</b></div></div><div className="chart-lines"><span /><span /><span /><span /><span /><span /><span /><span /></div></div></div></div></div>
+                <div className="product-info"><div className="product-type">Producto propio<span>En desarrollo</span></div><h3>CMMS</h3><h4>Gestión de mantenimiento.</h4><p>Plataforma en desarrollo para organizar activos, órdenes de trabajo, mantenimiento y operación empresarial.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Solicitar información <ArrowRight size={16} /></a></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="products-section section-pad" id="productos">
           <div className="container">
             <div className="section-heading products-heading">
@@ -226,13 +252,18 @@ function App() {
             <p>Cuéntanos qué quieres mejorar. Juntos podemos encontrar una forma más inteligente de hacerlo.</p>
             <div className="contact-actions"><a className="button button-lime" href={WHATSAPP} target="_blank" rel="noreferrer">Hablemos por WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={EMAIL}>Escríbenos un correo <ArrowUpRight size={18} /></a></div>
             <div className="contact-foot"><span>DESWEB · SOLUCIONES DIGITALES</span><span>{siteConfig.countryLine}</span></div>
+            <div className="contact-channels">
+              <a href={EMAIL}><Mail size={16} /> {siteConfig.email}</a>
+              <a href={`tel:${siteConfig.phoneDisplay.replace(/[^+\\d]/g, '')}`}><Phone size={16} /> {siteConfig.phoneDisplay}</a>
+              {socialLinks.map(({ key, label, icon: Icon }) => <a key={key} href={siteConfig.social[key]} target="_blank" rel="noopener noreferrer" aria-label={label}><Icon size={17} /> {label}</a>)}
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="container footer-top"><Brand /><p>Ideas claras. Tecnología útil.<br />Soluciones digitales para avanzar.</p><a href="#inicio" className="back-top">Volver arriba <ArrowUpRight size={15} /></a></div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Desweb. Todos los derechos reservados.</span><div><a href={EMAIL}>{siteConfig.email}</a><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a></div></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Desweb. Todos los derechos reservados.</span><div><a href={EMAIL}>{siteConfig.email}</a><a href={WHATSAPP} target="_blank" rel="noreferrer">WhatsApp</a>{socialLinks.map(({ key, label }) => <a key={key} href={siteConfig.social[key]} target="_blank" rel="noopener noreferrer">{label}</a>)}</div></div>
       </footer>
     </>
   );
