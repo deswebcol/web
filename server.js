@@ -51,11 +51,11 @@ function readBody(req) {
 }
 
 function clean(value, max = 2000) {
-  return String(value || '').trim().replace(/[\\u0000-\\u001F\\u007F]/g, '').slice(0, max);
+  return String(value || '').trim().replace(/[\u0000-\u001F\u007F]/g, '').slice(0, max);
 }
 
 function isEmail(value) {
-  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value) && value.length <= 254;
+  return /^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(value) && value.length <= 254;
 }
 
 async function handleContact(req, res) {
@@ -120,7 +120,7 @@ async function handleContact(req, res) {
         '',
         'Mensaje:',
         message
-      ].join('\\n'),
+      ].join('\n'),
       html: `<div style="font-family:Arial,sans-serif;color:#211b2b;max-width:640px">
         <h2 style="color:#7656c9">Nueva solicitud de contacto</h2>
         <p>Se recibió una solicitud desde el sitio web de Desweb.</p>
