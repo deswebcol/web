@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react';
-import siteConfig, { WHATSAPP_URL } from './config.js';
+import siteConfig, { createWhatsAppLink } from './config.js';
 
 const pages = {
   automatizacion: {
@@ -78,7 +78,7 @@ export default function ServicePage({ slug }) {
 
   if (!page) return <main className="service-page"><div className="container"><h1>Página no encontrada</h1><a href="/">Volver al inicio</a></div></main>;
 
-  const whatsapp = WHATSAPP_URL.split('?')[0] + '?text=' + encodeURIComponent('Hola, quiero recibir información sobre: ' + page.short + '.');
+  const whatsapp = createWhatsAppLink('Página del servicio: ' + page.short, 'Contratar o recibir asesoría sobre ' + page.short);
   return <main className="service-page">
     <div className="container service-page-container">
       <a className="service-back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Volver a Desweb</a>
@@ -108,7 +108,7 @@ export default function ServicePage({ slug }) {
         <div><article><b>01</b><h3>Diagnóstico</h3><p>Entendemos tu necesidad, el contexto y el resultado que esperas.</p></article><article><b>02</b><h3>Propuesta</h3><p>Definimos alcance, alternativas, prioridades y próximos pasos.</p></article><article><b>03</b><h3>Implementación</h3><p>Ejecutamos y validamos contigo la solución acordada.</p></article></div>
       </section>
       <nav className="service-other-links" aria-label="Otros servicios"><h2>Conoce también nuestros otros servicios</h2>{Object.entries(pages).filter(([key]) => key !== slug).map(([key, item]) => <a key={key} href={'/servicios/' + key}>{item.short} <ArrowUpRight size={14} /></a>)}</nav>
-      <a className="service-bottom-cta" href={whatsapp}><MessageCircle size={18} /> Cuéntanos qué necesitas</a>
+      <a className="service-bottom-cta" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /> Cuéntanos qué necesitas</a>
     </div>
   </main>;
 }
