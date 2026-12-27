@@ -199,8 +199,8 @@ function App() {
         <section className="products-section section-pad" id="productos">
           <div className="container">
             <div className="section-heading products-heading">
-              <div><SectionEyebrow light>ECOSISTEMA DESWEB</SectionEyebrow><h2>Productos que<br /><span>resuelven necesidades.</span></h2></div>
-              <p>Desarrollamos plataformas propias para simplificar operaciones, proteger información y facilitar el acceso a herramientas y recursos digitales.</p>
+              <div><SectionEyebrow light>ECOSISTEMA DESWEB</SectionEyebrow><h2>Productos en desarrollo<br /><span>que estamos construyendo.</span></h2></div>
+              <p>Estamos construyendo un ecosistema de plataformas propias. Conoce las iniciativas, su propósito y evolución mientras avanzan hacia su lanzamiento.</p>
             </div>
             <div className="products-grid products-grid-four">
               <article className="product-card">
@@ -214,7 +214,7 @@ function App() {
                   <h3>GMAO Link</h3>
                   <h4>Mantenimiento y activos bajo control.</h4>
                   <p>Centraliza la gestión del mantenimiento, los activos y las operaciones para dar seguimiento al trabajo y mejorar el control operativo.</p>
-                  <a href="https://gmao.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Visitar GMAO Link <ArrowUpRight size={16} /></a>
+                  <a href="https://gmao.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
                 </div>
               </article>
 
@@ -229,7 +229,7 @@ function App() {
                   <h3>Gestor de contraseñas</h3>
                   <h4>Tus credenciales, organizadas y protegidas.</h4>
                   <p>Administra credenciales digitales desde un espacio centralizado, con acceso organizado para facilitar su gestión.</p>
-                  <a href="https://gestor.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Visitar Gestor <ArrowUpRight size={16} /></a>
+                  <a href="https://gestor.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
                 </div>
               </article>
 
@@ -244,7 +244,7 @@ function App() {
                   <h3>DesCloud</h3>
                   <h4>Un universo digital, en un solo lugar.</h4>
                   <p>Descubre, gestiona y accede a recursos digitales desde una plataforma centralizada. Integra catálogo por categorías, búsqueda, almacenamiento, planes, suscripciones y control de acceso.</p>
-                  <a href="https://cloud.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Explorar DesCloud <ArrowUpRight size={16} /></a>
+                  <a href="https://cloud.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
                 </div>
               </article>
 
@@ -259,7 +259,7 @@ function App() {
                   <h3>Agentes Desweb</h3>
                   <h4>Agentes inteligentes para nuevos flujos de trabajo.</h4>
                   <p>Explora soluciones basadas en agentes de inteligencia artificial para apoyar procesos, conectar herramientas y ampliar las capacidades de tu operación.</p>
-                  <a href="https://agente.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer Agentes Desweb <ArrowUpRight size={16} /></a>
+                  <a href="https://agente.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer el proyecto <ArrowUpRight size={16} /></a>
                 </div>
               </article>
             </div>
