@@ -78,7 +78,7 @@ export default function ServicePage({ slug }) {
 
   if (!page) return <main className="service-page"><div className="container"><h1>Página no encontrada</h1><a href="/">Volver al inicio</a></div></main>;
 
-  const whatsapp = WHATSAPP_URL + '&text=' + encodeURIComponent('Hola, quiero recibir información sobre: ' + page.short + '.');
+  const whatsapp = WHATSAPP_URL.split('?')[0] + '?text=' + encodeURIComponent('Hola, quiero recibir información sobre: ' + page.short + '.');
   return <main className="service-page">
     <div className="container service-page-container">
       <a className="service-back" href="/"><ArrowLeft size={16} /> Volver a Desweb</a>
@@ -87,21 +87,21 @@ export default function ServicePage({ slug }) {
       <p className="service-lead">{page.intro}</p>
       <div className="service-page-columns">
         <section>
-          <h2>Soluciones pensadas para tu operación</h2>
+          <h2 id="service-solution-title">Soluciones pensadas para tu operación</h2>
           {page.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <h2>¿Cómo podemos ayudarte?</h2>
           <ul>{page.bullets.map((item) => <li key={item}><CheckCircle2 size={17} />{item}</li>)}</ul>
         </section>
-        <aside className="service-contact-card">
+        <aside className="service-contact-card" aria-label="Contacto para este servicio">
           <span>HABLEMOS DE TU PROYECTO</span>
           <h2>{page.short}</h2>
           <p>{page.description}</p>
-          <a className="button button-lime" href={whatsapp} target="_blank" rel="noreferrer">Solicitar asesoría <ArrowUpRight size={17} /></a>
+          <a className="button button-lime" href={whatsapp} target="_blank" rel="noopener noreferrer">Solicitar asesoría <ArrowUpRight size={17} /></a>
           <a className="service-email" href={'mailto:' + siteConfig.email}>O escríbenos a {siteConfig.email}</a>
         </aside>
       </div>
-      <section className="service-process">
-        <h2>Un proceso claro, de principio a fin</h2>
+      <section className="service-process" aria-labelledby="service-process-title">
+        <h2 id="service-process-title">Un proceso claro, de principio a fin</h2>
         <div><article><b>01</b><h3>Diagnóstico</h3><p>Entendemos tu necesidad, el contexto y el resultado que esperas.</p></article><article><b>02</b><h3>Propuesta</h3><p>Definimos alcance, alternativas, prioridades y próximos pasos.</p></article><article><b>03</b><h3>Implementación</h3><p>Ejecutamos y validamos contigo la solución acordada.</p></article></div>
       </section>
       <nav className="service-other-links" aria-label="Otros servicios"><h2>Conoce también nuestros otros servicios</h2>{Object.entries(pages).filter(([key]) => key !== slug).map(([key, item]) => <a key={key} href={'/servicios/' + key}>{item.short} <ArrowUpRight size={14} /></a>)}</nav>
