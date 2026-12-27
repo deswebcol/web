@@ -254,7 +254,7 @@ function App() {
             <div className="contact-foot"><span>DESWEB · SOLUCIONES DIGITALES</span><span>{siteConfig.countryLine}</span></div>
             <div className="contact-channels">
               <a href={EMAIL}><Mail size={16} /> {siteConfig.email}</a>
-              <a href={`tel:${siteConfig.phoneDisplay.replace(/[^+\\d]/g, '')}`}><Phone size={16} /> {siteConfig.phoneDisplay}</a>
+              <a href={`tel:${siteConfig.phoneDisplay.replace(/[^+\d]/g, '')}`}><Phone size={16} /> {siteConfig.phoneDisplay}</a>
               {socialLinks.map(({ key, label, icon: Icon }) => <a key={key} href={siteConfig.social[key]} target="_blank" rel="noopener noreferrer" aria-label={label}><Icon size={17} /> {label}</a>)}
             </div>
           </div>
