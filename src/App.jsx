@@ -102,7 +102,7 @@ function SectionEyebrow({ children, light = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);\n  const [contactStatus, setContactStatus] = useState({ state: 'idle', message: '' });\n\n  const submitContact = async (event) => {\n    event.preventDefault();\n    const form = event.currentTarget;\n    const formData = new FormData(form);\n    const payload = Object.fromEntries(formData.entries());\n    payload.source = window.location.pathname === '/' ? 'Página principal' : window.location.pathname;\n    setContactStatus({ state: 'sending', message: 'Enviando tu solicitud...' });\n    try {\n      const response = await fetch('/api/contact', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify(payload)\n      });\n      const result = await response.json();\n      if (!response.ok || !result.ok) throw new Error(result.message || 'No fue posible enviar el formulario.');\n      form.reset();\n      setContactStatus({ state: 'success', message: result.message });\n    } catch (error) {\n      setContactStatus({ state: 'error', message: error.message || 'Ocurrió un error. Inténtalo nuevamente.' });\n    }\n  };
 
   const closeMenu = () => setMenuOpen(false);
   const serviceMatch = window.location.pathname.match(/^\/servicios\/([^/]+)\/?$/);
@@ -294,7 +294,37 @@ function App() {
             <SectionEyebrow light>EL SIGUIENTE PASO ES UNA CONVERSACIÓN</SectionEyebrow>
             <h2>¿Qué te gustaría<br /><span>hacer posible?</span></h2>
             <p>Cuéntanos qué quieres mejorar. Juntos podemos encontrar una forma más inteligente de hacerlo.</p>
-            <div className="contact-actions"><a className="button button-lime" href={createWhatsAppLink("Bloque de contacto de la página principal", "Conversar sobre un proyecto o servicio")} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={EMAIL}>Escríbenos un correo <ArrowUpRight size={18} /></a></div>
+            <form className="contact-form" onSubmit={submitContact}>
+              <div className="contact-form-grid">
+                <label>Nombre completo<input name="name" type="text" autoComplete="name" minLength="2" maxLength="120" placeholder="¿Cómo te llamas?" required /></label>
+                <label>Empresa <span>(opcional)</span><input name="company" type="text" autoComplete="organization" maxLength="160" placeholder="Nombre de tu empresa" /></label>
+                <label>Correo electrónico<input name="email" type="email" autoComplete="email" maxLength="254" placeholder="nombre@empresa.com" required /></label>
+                <label>Teléfono / WhatsApp <span>(opcional)</span><input name="phone" type="tel" autoComplete="tel" maxLength="40" placeholder="+57 300 000 0000" /></label>
+                <label className="contact-form-full">Servicio de interés
+                  <select name="service" defaultValue="">
+                    <option value="">Selecciona un servicio</option>
+                    <option>Automatización de procesos</option>
+                    <option>Desarrollo web</option>
+                    <option>Software a medida</option>
+                    <option>Aplicaciones empresariales</option>
+                    <option>CCTV: instalación y mantenimiento</option>
+                    <option>Otro / Asesoría</option>
+                  </select>
+                </label>
+                <label className="contact-form-full">Cuéntanos sobre tu proyecto
+                  <textarea name="message" minLength="15" maxLength="4000" rows="5" placeholder="Describe brevemente qué necesitas y qué resultado esperas..." required />
+                </label>
+                <label className="contact-honeypot" aria-hidden="true">Sitio web<input name="website" type="text" tabIndex="-1" autoComplete="off" /></label>
+              </div>
+              <div className="contact-form-bottom">
+                <p>Al enviar este formulario autorizas a Desweb a contactarte para atender tu solicitud.</p>
+                <button className="button button-lime" type="submit" disabled={contactStatus.state === 'sending'}>
+                  {contactStatus.state === 'sending' ? 'Enviando...' : 'Enviar solicitud'} <ArrowUpRight size={18} />
+                </button>
+              </div>
+              {contactStatus.message && <p className={`contact-form-status contact-form-${contactStatus.state}`} role="status" aria-live="polite">{contactStatus.message}</p>}
+            </form>
+            <div className="contact-actions"><a className="button button-outline" href={createWhatsAppLink("Bloque de contacto de la página principal", "Conversar sobre un proyecto o servicio")} target="_blank" rel="noopener noreferrer">Prefiero WhatsApp <ArrowUpRight size={18} /></a><a className="button button-outline" href={EMAIL}>Escríbenos un correo <ArrowUpRight size={18} /></a></div>
             <div className="contact-foot"><span>DESWEB · SOLUCIONES DIGITALES</span><span>{siteConfig.countryLine}</span></div>
             <div className="contact-channels">
               <a href={EMAIL}><Mail size={16} /> {siteConfig.email}</a>
