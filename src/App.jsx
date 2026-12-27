@@ -103,7 +103,29 @@ function SectionEyebrow({ children, light = false }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [contactStatus, setContactStatus] = useState({ state: 'idle', message: '' });\n\n  const submitContact = async (event) => {\n    event.preventDefault();\n    const form = event.currentTarget;\n    const formData = new FormData(form);\n    const payload = Object.fromEntries(formData.entries());\n    payload.source = window.location.pathname === '/' ? 'Página principal' : window.location.pathname;\n    setContactStatus({ state: 'sending', message: 'Enviando tu solicitud...' });\n    try {\n      const response = await fetch('/api/contact', {\n        method: 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify(payload)\n      });\n      const result = await response.json();\n      if (!response.ok || !result.ok) throw new Error(result.message || 'No fue posible enviar el formulario.');\n      form.reset();\n      setContactStatus({ state: 'success', message: result.message });\n    } catch (error) {\n      setContactStatus({ state: 'error', message: error.message || 'Ocurrió un error. Inténtalo nuevamente.' });\n    }\n  };
+  const [contactStatus, setContactStatus] = useState({ state: 'idle', message: '' });
+
+  const submitContact = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+    payload.source = window.location.pathname === '/' ? 'Página principal' : window.location.pathname;
+    setContactStatus({ state: 'sending', message: 'Enviando tu solicitud...' });
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.message || 'No fue posible enviar el formulario.');
+      form.reset();
+      setContactStatus({ state: 'success', message: result.message });
+    } catch (error) {
+      setContactStatus({ state: 'error', message: error.message || 'Ocurrió un error. Inténtalo nuevamente.' });
+    }
+  };
 
   const closeMenu = () => setMenuOpen(false);
   const serviceMatch = window.location.pathname.match(/^\/servicios\/([^/]+)\/?$/);
