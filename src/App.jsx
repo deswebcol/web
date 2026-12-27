@@ -3,7 +3,7 @@ import siteConfig, { WHATSAPP_URL, EMAIL_URL } from './config.js';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
   Code2, Layers3, Menu, MessageCircle, MonitorSmartphone, Workflow, X,
-  Sparkles, Boxes, Gauge, ShieldCheck, Instagram, Facebook, Linkedin, Youtube, Mail, Phone
+  Sparkles, Boxes, Gauge, ShieldCheck, Instagram, Facebook, Linkedin, Youtube, Mail, Phone, Camera
 } from 'lucide-react';
 
 const WHATSAPP = WHATSAPP_URL;
@@ -43,6 +43,13 @@ const services = [
     title: 'Aplicaciones de negocio',
     text: 'Digitaliza operaciones con soluciones prácticas, desde herramientas internas hasta productos escalables.',
     tags: ['Low-code', 'Glide', 'Dashboards']
+  },
+  {
+    number: '05',
+    icon: Camera,
+    title: 'CCTV: instalación y mantenimiento',
+    text: 'Instalamos, mantenemos y diagnosticamos sistemas de videovigilancia para hogares, comercios y empresas.',
+    tags: ['Cámaras de seguridad', 'Diagnóstico', 'Mantenimiento']
   }
 ];
 
@@ -192,6 +199,11 @@ function App() {
                 <div className="product-art"><div className="product-art-grid" /><div className="labs-orb"><div className="labs-orb-inner"><span>DW</span></div></div></div>
                 <div className="product-info"><div className="product-type">Servicios profesionales<span>Disponible por proyecto</span></div><h3>Automatización y desarrollo</h3><h4>De procesos manuales a flujos digitales.</h4><p>Diseño e integración de herramientas para optimizar tareas, conectar plataformas y desarrollar soluciones ajustadas a cada operación.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Consultar un proyecto <ArrowRight size={16} /></a></div>
               </article>
+              <article className="product-card">
+                <div className="product-art"><div className="product-art-grid" /><div className="labs-orb"><div className="labs-orb-inner"><Camera size={42} /></div></div></div>
+                <div className="product-info"><div className="product-type">Servicio técnico<span>Atención por proyecto</span></div><h3>Sistemas CCTV</h3><h4>Videovigilancia funcionando como debe.</h4><p>Instalación, mantenimiento preventivo y correctivo, y diagnóstico de sistemas de cámaras de seguridad. Evaluamos fallas, cableado, conectividad, grabación y visualización para recuperar y mantener la operación.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Solicitar diagnóstico <ArrowRight size={16} /></a></div>
+              </article>
+
               <article className="product-card">
                 <div className="product-art"><div className="product-art-grid" /><div className="cmms-window"><div className="window-bar"><span /><span /><span /><b>CMMS / Overview</b></div><div className="window-body"><div className="window-sidebar"><i /><i /><i /><i /></div><div className="window-content"><div className="window-title">Gestión de mantenimiento <span>•••</span></div><div className="metric-row"><div><small>Activos</small><b>--</b></div><div><small>Órdenes</small><b>--</b></div></div><div className="chart-lines"><span /><span /><span /><span /><span /><span /><span /><span /></div></div></div></div></div>
                 <div className="product-info"><div className="product-type">Producto propio<span>En desarrollo</span></div><h3>CMMS</h3><h4>Gestión de mantenimiento.</h4><p>Plataforma en desarrollo para organizar activos, órdenes de trabajo, mantenimiento y operación empresarial.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Solicitar información <ArrowRight size={16} /></a></div>
