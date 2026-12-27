@@ -81,10 +81,13 @@ export default function ServicePage({ slug }) {
   const whatsapp = WHATSAPP_URL.split('?')[0] + '?text=' + encodeURIComponent('Hola, quiero recibir información sobre: ' + page.short + '.');
   return <main className="service-page">
     <div className="container service-page-container">
-      <a className="service-back" href="/"><ArrowLeft size={16} /> Volver a Desweb</a>
-      <p className="service-kicker">DESWEB · SOLUCIONES PARA EMPRESAS</p>
-      <h1>{page.title}</h1>
-      <p className="service-lead">{page.intro}</p>
+      <a className="service-back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Volver a Desweb</a>
+      <header className="service-hero">
+        <p className="service-kicker"><span className="eyebrow-dot" /> DESWEB · SOLUCIONES PARA EMPRESAS</p>
+        <h1>{page.title}</h1>
+        <p className="service-lead">{page.intro}</p>
+        <div className="service-hero-meta"><span>ESTRATEGIA</span><i /><span>DISEÑO</span><i /><span>IMPLEMENTACIÓN</span></div>
+      </header>
       <div className="service-page-columns">
         <section>
           <h2 id="service-solution-title">Soluciones pensadas para tu operación</h2>
