@@ -4,7 +4,7 @@ import ServicePage from './ServicePage.jsx';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
   Code2, Layers3, Menu, MessageCircle, MonitorSmartphone, Workflow, X,
-  Sparkles, Boxes, Gauge, ShieldCheck, Instagram, Facebook, Linkedin, Youtube, Mail, Phone, Camera
+  Sparkles, Boxes, Gauge, ShieldCheck, Instagram, Facebook, Linkedin, Youtube, Mail, Phone, Camera, LockKeyhole, Cloud, Bot, Wrench
 } from 'lucide-react';
 
 const WHATSAPP = WHATSAPP_URL;
@@ -196,53 +196,73 @@ function App() {
           </div>
         </section>
 
-        <section className="products-section section-pad" id="portafolio">
-          <div className="container">
-            <div className="section-heading products-heading">
-              <div><SectionEyebrow light>PORTAFOLIO</SectionEyebrow><h2>Soluciones que<br /><span>construimos.</span></h2></div>
-              <p>Conoce nuestras líneas de trabajo y productos digitales. Estamos organizando casos de proyecto para mostrar objetivos, procesos y resultados verificables.</p>
-            </div>
-            <div className="products-grid">
-              <article className="product-card">
-                <div className="product-art"><div className="product-art-grid" /><div className="labs-orb"><div className="labs-orb-inner"><span>DW</span></div></div></div>
-                <div className="product-info"><div className="product-type">Servicios profesionales<span>Disponible por proyecto</span></div><h3>Automatización y desarrollo</h3><h4>De procesos manuales a flujos digitales.</h4><p>Diseño e integración de herramientas para optimizar tareas, conectar plataformas y desarrollar soluciones ajustadas a cada operación.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Consultar un proyecto <ArrowRight size={16} /></a></div>
-              </article>
-              <article className="product-card">
-                <div className="product-art"><div className="product-art-grid" /><div className="labs-orb"><div className="labs-orb-inner"><Camera size={42} /></div></div></div>
-                <div className="product-info"><div className="product-type">Servicio técnico<span>Atención por proyecto</span></div><h3>Sistemas CCTV</h3><h4>Videovigilancia funcionando como debe.</h4><p>Instalación, mantenimiento preventivo y correctivo, y diagnóstico de sistemas de cámaras de seguridad. Evaluamos fallas, cableado, conectividad, grabación y visualización para recuperar y mantener la operación.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Solicitar diagnóstico <ArrowRight size={16} /></a></div>
-              </article>
-
-              <article className="product-card">
-                <div className="product-art"><div className="product-art-grid" /><div className="cmms-window"><div className="window-bar"><span /><span /><span /><b>CMMS / Overview</b></div><div className="window-body"><div className="window-sidebar"><i /><i /><i /><i /></div><div className="window-content"><div className="window-title">Gestión de mantenimiento <span>•••</span></div><div className="metric-row"><div><small>Activos</small><b>--</b></div><div><small>Órdenes</small><b>--</b></div></div><div className="chart-lines"><span /><span /><span /><span /><span /><span /><span /><span /></div></div></div></div></div>
-                <div className="product-info"><div className="product-type">Producto propio<span>En desarrollo</span></div><h3>CMMS</h3><h4>Gestión de mantenimiento.</h4><p>Plataforma en desarrollo para organizar activos, órdenes de trabajo, mantenimiento y operación empresarial.</p><a href={WHATSAPP} target="_blank" rel="noreferrer" className="product-link">Solicitar información <ArrowRight size={16} /></a></div>
-              </article>
-            </div>
-          </div>
-        </section>
-
         <section className="products-section section-pad" id="productos">
           <div className="container">
             <div className="section-heading products-heading">
-              <div><SectionEyebrow light>PRODUCTOS Y EXPERIMENTOS</SectionEyebrow><h2>Software que nace<br />de <span>necesidades reales.</span></h2></div>
-              <p>Además de crear para nuestros clientes, exploramos productos propios que convierten procesos complejos en experiencias más simples.</p>
+              <div><SectionEyebrow light>ECOSISTEMA DESWEB</SectionEyebrow><h2>Productos que<br /><span>resuelven necesidades.</span></h2></div>
+              <p>Desarrollamos plataformas propias para simplificar operaciones, proteger información y facilitar el acceso a herramientas y recursos digitales.</p>
             </div>
-            <div className="products-grid">
-              {products.map((product, i) => (
-                <article className={`product-card ${product.className}`} key={product.name}>
-                  <div className="product-art">
-                    <div className="product-art-grid" />
-                    <div className="product-art-label"><span>{product.label}</span><ArrowUpRight size={16} /></div>
-                    {i === 0 ? <div className="cmms-window">
-                      <div className="window-bar"><span /><span /><span /><b>CMMS / Overview</b></div>
-                      <div className="window-body"><div className="window-sidebar"><i /><i /><i /><i /></div><div className="window-content"><div className="window-title">Panel operativo <span>•••</span></div><div className="metric-row"><div><small>Activos</small><b>--</b></div><div><small>Órdenes</small><b>--</b></div></div><div className="chart-lines"><span /><span /><span /><span /><span /><span /><span /><span /></div><div className="task-line"><i /><span /><b /></div><div className="task-line"><i /><span /><b /></div></div></div>
-                    </div> : <div className="labs-orb"><div className="labs-orb-inner"><span>dw</span></div><i className="orb-dot orb-dot-a" /><i className="orb-dot orb-dot-b" /><i className="orb-dot orb-dot-c" /></div>}
-                    <span className="product-watermark">{product.mark}</span>
-                  </div>
-                  <div className="product-info"><div className="product-type">{product.type}<span>{product.status}</span></div><h3>{product.name}</h3><h4>{product.title}</h4><p>{product.description}</p><a href="#contacto" className="product-link">Conocer más <ArrowRight size={16} /></a></div>
-                </article>
-              ))}
+            <div className="products-grid products-grid-four">
+              <article className="product-card">
+                <div className="product-art product-art-gmao">
+                  <div className="product-art-grid" />
+                  <div className="product-product-icon"><Wrench size={42} strokeWidth={1.35} /></div>
+                  <span className="product-art-label"><span>GESTIÓN OPERATIVA</span><ArrowUpRight size={16} /></span>
+                </div>
+                <div className="product-info">
+                  <div className="product-type">Plataforma empresarial<span>GMAO</span></div>
+                  <h3>GMAO Link</h3>
+                  <h4>Mantenimiento y activos bajo control.</h4>
+                  <p>Centraliza la gestión del mantenimiento, los activos y las operaciones para dar seguimiento al trabajo y mejorar el control operativo.</p>
+                  <a href="https://gmao.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Visitar GMAO Link <ArrowUpRight size={16} /></a>
+                </div>
+              </article>
+
+              <article className="product-card">
+                <div className="product-art product-art-gestor">
+                  <div className="product-art-grid" />
+                  <div className="product-product-icon"><LockKeyhole size={42} strokeWidth={1.35} /></div>
+                  <span className="product-art-label"><span>SEGURIDAD DIGITAL</span><ArrowUpRight size={16} /></span>
+                </div>
+                <div className="product-info">
+                  <div className="product-type">Gestión de credenciales<span>GESTOR</span></div>
+                  <h3>Gestor de contraseñas</h3>
+                  <h4>Tus credenciales, organizadas y protegidas.</h4>
+                  <p>Administra credenciales digitales desde un espacio centralizado, con acceso organizado para facilitar su gestión.</p>
+                  <a href="https://gestor.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Visitar Gestor <ArrowUpRight size={16} /></a>
+                </div>
+              </article>
+
+              <article className="product-card">
+                <div className="product-art product-art-cloud">
+                  <div className="product-art-grid" />
+                  <div className="product-product-icon"><Cloud size={44} strokeWidth={1.35} /></div>
+                  <span className="product-art-label"><span>RECURSOS DIGITALES</span><ArrowUpRight size={16} /></span>
+                </div>
+                <div className="product-info">
+                  <div className="product-type">Ecosistema de recursos<span>DESCloud</span></div>
+                  <h3>DesCloud</h3>
+                  <h4>Un universo digital, en un solo lugar.</h4>
+                  <p>Descubre, gestiona y accede a recursos digitales desde una plataforma centralizada. Integra catálogo por categorías, búsqueda, almacenamiento, planes, suscripciones y control de acceso.</p>
+                  <a href="https://cloud.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Explorar DesCloud <ArrowUpRight size={16} /></a>
+                </div>
+              </article>
+
+              <article className="product-card">
+                <div className="product-art product-art-agents">
+                  <div className="product-art-grid" />
+                  <div className="product-product-icon"><Bot size={44} strokeWidth={1.35} /></div>
+                  <span className="product-art-label"><span>INTELIGENCIA ARTIFICIAL</span><ArrowUpRight size={16} /></span>
+                </div>
+                <div className="product-info">
+                  <div className="product-type">Automatización inteligente<span>AGENTES IA</span></div>
+                  <h3>Agentes Desweb</h3>
+                  <h4>Agentes inteligentes para nuevos flujos de trabajo.</h4>
+                  <p>Explora soluciones basadas en agentes de inteligencia artificial para apoyar procesos, conectar herramientas y ampliar las capacidades de tu operación.</p>
+                  <a href="https://agente.deswebgroup.com/" target="_blank" rel="noopener noreferrer" className="product-link">Conocer Agentes Desweb <ArrowUpRight size={16} /></a>
+                </div>
+              </article>
             </div>
-            <p className="products-note"><ShieldCheck size={16} /> Los productos se presentan según su estado actual. Consulta con nosotros para conocer disponibilidad y próximos pasos.</p>
           </div>
         </section>
 
