@@ -805,3 +805,29 @@ a:focus-visible, button:focus-visible {
   .products-grid-four .product-info h3 { font-size: 21px; }
   .products-grid-four .product-link { padding-top: 18px; }
 }
+
+/* Estado transparente de madurez del portafolio */
+.product-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0 0 13px;
+  padding: 6px 9px;
+  border: 1px solid rgba(196,255,22,.2);
+  border-radius: 5px;
+  color: #D5FF65;
+  background: rgba(196,255,22,.075);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+.product-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C4FF16;
+  box-shadow: 0 0 9px rgba(196,255,22,.65);
+}
+.product-info .product-type { margin-bottom: 9px; }
+.product-link { display: inline-flex; align-items: center; gap: 7px; }
