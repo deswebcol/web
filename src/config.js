@@ -5,9 +5,9 @@
 const config = {
   brandName: 'Desweb',
   email: 'contacto@desweb.cloud',
-  phoneDisplay: '+57 313 437 3474',
-  whatsappNumber: '573134373474',
-  whatsappMessage: 'Hola, llegué a través de la página de Desweb y quiero conocer sus servicios.',
+  phoneDisplay: '+57 323 242 8426',
+  whatsappNumber: '573232428426',
+  whatsappMessage: 'Hola, llegué desde la página principal de Desweb y quisiera recibir información sobre sus servicios.',
   countryLine: 'Colombia · Trabajamos contigo donde estés',
   siteUrl: 'https://desweb.cloud',
   social: {
@@ -27,6 +27,17 @@ const config = {
   },
 };
 
-export const WHATSAPP_URL = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(config.whatsappMessage)}`;
+export const createWhatsAppLink = (source, interest = 'Información general') => {
+  const message = [
+    'Hola, equipo Desweb.',
+    '',
+    'Llegué desde: ' + source + '.',
+    'Estoy interesado(a) en: ' + interest + '.',
+    '',
+    'Quisiera recibir más información.'
+  ].join('\\n');
+  return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
+};
+export const WHATSAPP_URL = createWhatsAppLink('Página principal de Desweb', 'Servicios y soluciones digitales');
 export const EMAIL_URL = `mailto:${config.email}?subject=${encodeURIComponent('Consulta sobre los servicios de Desweb')}`;
 export default config;
