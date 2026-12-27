@@ -393,3 +393,123 @@ button { font: inherit; }
     transition-duration: .25s;
   }
 }
+
+
+/* Neo Violet — páginas de servicio y experiencia responsive */
+.service-page {
+  background:
+    radial-gradient(ellipse at 88% 3%, rgba(167,139,250,.13), transparent 34rem),
+    var(--paper);
+}
+.service-page-container { max-width: 1160px; }
+.service-back {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(118,86,201,.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,.62);
+  transition: background .2s, transform .2s;
+}
+.service-back:hover { background: #EDE6FF; transform: translateX(-3px); }
+.service-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: clamp(34px, 6vw, 76px);
+  color: #F8F6FF;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 82% 15%, rgba(167,139,250,.3), transparent 28rem),
+    linear-gradient(135deg, #171425 0%, #11101B 72%);
+  box-shadow: 0 24px 70px rgba(28,20,47,.12);
+}
+.service-hero:after {
+  content: '';
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  right: -110px;
+  bottom: -185px;
+  border: 1px solid rgba(196,255,22,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(196,255,22,.035), 0 0 0 58px rgba(167,139,250,.045);
+  pointer-events: none;
+}
+.service-hero .service-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 25px;
+  color: #C9C2D8;
+}
+.service-hero .eyebrow-dot { flex: 0 0 auto; background: #C4FF16; box-shadow: 0 0 0 4px rgba(196,255,22,.12); }
+.service-hero h1 { max-width: 850px; color: #F8F6FF; }
+.service-hero .service-lead { max-width: 720px; margin: 24px 0 0; color: #C1BBCF; }
+.service-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-top: 32px;
+  color: #B9A4FF;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+.service-hero-meta i { width: 4px; height: 4px; border-radius: 50%; background: #C4FF16; }
+.service-page-columns { gap: clamp(32px, 6vw, 80px); padding-top: 62px; }
+.service-page-columns section > h2 { color: #211B2B; }
+.service-page-columns section > p { max-width: 690px; }
+.service-contact-card {
+  position: sticky;
+  top: 105px;
+  border: 1px solid rgba(196,255,22,.13);
+  background:
+    radial-gradient(circle at 100% 0, rgba(167,139,250,.22), transparent 18rem),
+    #11101B;
+  box-shadow: 0 18px 45px rgba(28,20,47,.12);
+}
+.service-contact-card .button { width: 100%; }
+.service-email { overflow-wrap: anywhere; }
+.service-process {
+  color: #F8F6FF;
+  background: linear-gradient(135deg, #211A30, #11101B);
+  border: 1px solid rgba(167,139,250,.18);
+}
+.service-process h2 { color: #F8F6FF; }
+.service-process article { border-color: rgba(255,255,255,.17); }
+.service-process article b { color: #C4FF16; }
+.service-process h3 { color: #F8F6FF; }
+.service-process article p { color: #B9B4C7; }
+.service-other-links a {
+  background: rgba(255,255,255,.7);
+  border-color: rgba(118,86,201,.2);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.service-other-links a:hover { background: #EDE6FF; border-color: #A78BFA; transform: translateY(-2px); }
+.service-bottom-cta {
+  background: #A78BFA;
+  color: #211B2B;
+  transition: transform .2s, background .2s;
+}
+.service-bottom-cta:hover { background: #BDA9FF; transform: translateY(-2px); }
+@media (max-width: 900px) {
+  .service-page-columns { grid-template-columns: 1fr .82fr; }
+}
+@media (max-width: 720px) {
+  .service-page { padding: 22px 0 58px; }
+  .service-hero { margin-top: 17px; padding: 34px 24px; border-radius: 13px; }
+  .service-hero .service-kicker { margin-bottom: 19px; font-size: 8px; letter-spacing: 1.3px; }
+  .service-hero h1 { font-size: clamp(36px, 10vw, 49px); line-height: 1.05; letter-spacing: -2px; }
+  .service-hero .service-lead { margin-top: 19px; font-size: 15px; line-height: 1.65; }
+  .service-hero-meta { gap: 8px; margin-top: 25px; font-size: 8px; }
+  .service-page-columns { grid-template-columns: 1fr; padding-top: 42px; }
+  .service-contact-card { position: static; padding: 25px; }
+  .service-process { margin-top: 45px; padding: 27px 23px; }
+  .service-process h2 { font-size: 23px; }
+  .service-other-links { margin-top: 48px; }
+  .service-bottom-cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-back, .service-other-links a, .service-bottom-cta { transition: none; }
+}
