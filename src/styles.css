@@ -831,3 +831,30 @@ a:focus-visible, button:focus-visible {
 }
 .product-info .product-type { margin-bottom: 9px; }
 .product-link { display: inline-flex; align-items: center; gap: 7px; }
+
+
+/* Enlaces de consulta WhatsApp con atribución de origen */
+.products-grid-four .product-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 11px;
+  padding: 8px 11px;
+  border: 1px solid rgba(167,139,250,.35);
+  border-radius: 6px;
+  color: #D7C8FF;
+  background: rgba(167,139,250,.09);
+  font-size: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.products-grid-four .product-contact-link:hover {
+  color: #11101B;
+  background: #C4FF16;
+  border-color: #C4FF16;
+}
+@media (max-width: 720px) {
+  .products-grid-four .product-contact-link { min-height: 38px; }
+}
