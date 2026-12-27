@@ -726,3 +726,18 @@ a:focus-visible, button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .service-card, .product-card { transition: none; }
 }
+
+/* Equilibrio de cinco servicios: tres arriba y dos centrados abajo */
+@media (min-width: 1001px) {
+  .services-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .service-card { grid-column: span 2; }
+  .service-card:nth-child(4) { grid-column: 2 / span 2; }
+  .service-card:nth-child(5) { grid-column: 4 / span 2; }
+}
+@media (max-width: 1000px) {
+  .services-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-card { grid-column: auto; }
+}
+@media (max-width: 720px) {
+  .services-grid { grid-template-columns: minmax(0,1fr); }
+}
