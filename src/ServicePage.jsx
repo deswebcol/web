@@ -13,7 +13,7 @@ const pages = {
     bullets: ['Automatización de tareas administrativas y comerciales', 'Integración entre aplicaciones y plataformas', 'Flujos con Make y Zapier', 'Notificaciones, alertas y seguimiento de procesos', 'Documentación y acompañamiento de la solución'],
     keywords: 'automatización de procesos, automatización empresarial, Make, Zapier, integración de aplicaciones'
   },
-  desarrollo-web: {
+  'desarrollo-web': {
     title: 'Diseño y desarrollo web',
     short: 'Desarrollo web',
     description: 'Creamos sitios web modernos, rápidos y administrables, enfocados en comunicar tu propuesta de valor y convertir visitas en oportunidades.',
@@ -23,7 +23,7 @@ const pages = {
     bullets: ['Diseño web corporativo y páginas de servicios', 'Desarrollo y personalización en WordPress', 'Diseño adaptable a móviles y tabletas', 'Optimización técnica y fundamentos SEO', 'Formularios y canales de contacto'],
     keywords: 'diseño web, desarrollo web, páginas web en Colombia, WordPress, SEO técnico'
   },
-  software-a-medida: {
+  'software-a-medida': {
     title: 'Desarrollo de software a medida',
     short: 'Software a medida',
     description: 'Construimos aplicaciones y plataformas alineadas con tus procesos, reglas de negocio, usuarios e infraestructura.',
@@ -33,7 +33,7 @@ const pages = {
     bullets: ['Aplicaciones web y plataformas empresariales', 'Paneles administrativos y dashboards', 'APIs e integración con sistemas existentes', 'Desarrollo con React, Python y PHP', 'Diseño de arquitectura y evolución por etapas'],
     keywords: 'desarrollo de software a medida, software empresarial, aplicaciones web, React, Python, PHP'
   },
-  aplicaciones-empresariales: {
+  'aplicaciones-empresariales': {
     title: 'Aplicaciones empresariales y low-code',
     short: 'Aplicaciones de negocio',
     description: 'Digitaliza formularios, inspecciones, inventarios y flujos operativos con aplicaciones prácticas adaptadas a tu equipo.',
