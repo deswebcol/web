@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import siteConfig, { WHATSAPP_URL, EMAIL_URL } from './config.js';
+import ServicePage from './ServicePage.jsx';
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
   Code2, Layers3, Menu, MessageCircle, MonitorSmartphone, Workflow, X,
@@ -18,6 +19,7 @@ const socialLinks = [
 const services = [
   {
     number: '01',
+    slug: 'automatizacion',
     icon: Workflow,
     title: 'Automatización inteligente',
     text: 'Conecta tus herramientas, elimina tareas repetitivas y recupera tiempo para lo que sí mueve tu negocio.',
@@ -25,6 +27,7 @@ const services = [
   },
   {
     number: '02',
+    slug: 'desarrollo-web',
     icon: MonitorSmartphone,
     title: 'Web que convierte',
     text: 'Experiencias digitales rápidas, claras y preparadas para convertir visitas en conversaciones comerciales.',
@@ -32,6 +35,7 @@ const services = [
   },
   {
     number: '03',
+    slug: 'software-a-medida',
     icon: Code2,
     title: 'Software a tu medida',
     text: 'Aplicaciones y plataformas pensadas alrededor de tus procesos, tus equipos y tus objetivos.',
@@ -39,6 +43,7 @@ const services = [
   },
   {
     number: '04',
+    slug: 'aplicaciones-empresariales',
     icon: Layers3,
     title: 'Aplicaciones de negocio',
     text: 'Digitaliza operaciones con soluciones prácticas, desde herramientas internas hasta productos escalables.',
@@ -46,6 +51,7 @@ const services = [
   },
   {
     number: '05',
+    slug: 'cctv',
     icon: Camera,
     title: 'CCTV: instalación y mantenimiento',
     text: 'Instalamos, mantenemos y diagnosticamos sistemas de videovigilancia para hogares, comercios y empresas.',
@@ -99,6 +105,8 @@ function App() {
   const [openFaq, setOpenFaq] = useState(0);
 
   const closeMenu = () => setMenuOpen(false);
+  const serviceMatch = window.location.pathname.match(/^\/servicios\/([^/]+)\/?$/);
+  if (serviceMatch) return <ServicePage slug={serviceMatch[1]} />;
 
   return (
     <>
@@ -176,12 +184,12 @@ function App() {
               <p>Elegimos la tecnología según el problema que necesitas resolver, no al contrario.</p>
             </div>
             <div className="services-grid">
-              {services.map(({ number, icon: Icon, title, text, tags }) => (
+              {services.map(({ number, slug, icon: Icon, title, text, tags }) => (
                 <article className="service-card" key={number}>
                   <div className="service-top"><span className="service-number">{number}</span><span className="service-icon"><Icon size={21} strokeWidth={1.7} /></span></div>
                   <h3>{title}</h3><p>{text}</p>
                   <div className="service-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <a href="#contacto" className="service-arrow" aria-label={`Consultar por ${title}`}><ArrowUpRight size={19} /></a>
+                  <a href={`/servicios/${slug}`} className="service-arrow" aria-label={`Conocer el servicio ${title}`}><ArrowUpRight size={19} /></a>
                 </article>
               ))}
             </div>
